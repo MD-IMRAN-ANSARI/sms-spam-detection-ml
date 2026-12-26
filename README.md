@@ -9,11 +9,16 @@ SMS spam detection is a text classification problem in which messages are analys
 - **Ham:** Legitimate messages.
 - **Spam:** Unwanted or unsolicited messages.
 
-The primary objective of this project is to develop and evaluate machine learning models for SMS spam classification and investigate how training data from different domains affects model generalization.
+The primary objective of this project is to develop and evaluate machine learning models for SMS spam classification and investigate how training data from different domains affects classification performance.
 
-The experiments initially focus on a single dataset and subsequently explore multi-domain training using three distinct datasets: DS1, DS2, and DS3.
+The experiments follow two approaches:
 
-## Objectives
+- **Track A:** Training and evaluation using a single dataset (DS1).
+- **Track B:** Multi-domain training using three datasets (DS1, DS2, and DS3).
+
+The two tracks allow us to investigate the effect of training data diversity on model performance across different datasets.
+
+## Project Objectives
 
 - Perform exploratory data analysis (EDA) on SMS datasets.
 - Clean and preprocess raw SMS messages.
@@ -28,8 +33,8 @@ The experiments initially focus on a single dataset and subsequently explore mul
 
 - Python
 - Google Colab
-- Pandas
 - NumPy
+- Pandas
 - Matplotlib
 - Scikit-learn
 
@@ -39,7 +44,7 @@ The project follows these major stages:
 
 1. **Data Collection and Exploration:** Load datasets and examine their structure, class distribution, missing values, duplicate records, and message characteristics.
 
-2. **Data Cleaning:** Reconstruct message text where necessary, handle missing values, remove duplicate records, and prepare the classification labels.
+2. **Data Cleaning:** Reconstruct message text where necessary, handle missing values, remove duplicate records, and prepare classification labels.
 
 3. **Text Preprocessing:** Normalize text, handle URLs and email addresses, expand common contractions, tokenize messages, and investigate stop-word removal.
 
@@ -51,7 +56,7 @@ The project follows these major stages:
 
 7. **Model Improvement:** Investigate hyperparameter tuning, feature engineering, and multi-domain training strategies.
 
-8. **Final Evaluation:** Compare the original DS1-only model with improved models across DS1, DS2, and DS3.
+8. **Final Evaluation:** Compare the original DS1-only approach with the multi-domain training approach across DS1, DS2, and DS3.
 
 ## Machine Learning Models
 
@@ -63,29 +68,31 @@ The project investigates the following algorithms:
 - Random Forest
 - Linear Support Vector Machine (Linear SVM)
 
-The final multi-domain approach uses a Linear SVM with word-level and character-level TF-IDF representations, together with an engineered digit-count feature.
+The final Track B approach uses a Linear SVM with word-level and character-level TF-IDF representations, together with an engineered digit-count feature.
 
-## Experimental Approach
-
-The experiments are organised into two main approaches:
+## Experimental Approaches
 
 ### Track A: DS1-Only Training
 
-The model is trained using DS1 and evaluated on test data from DS1, DS2, and DS3. This experiment investigates how a model trained on one dataset performs when evaluated on different data distributions.
+Track A uses DS1 as the training dataset. The model is evaluated on test data from DS1, DS2, and DS3 to investigate how a model trained on one dataset performs across different data distributions.
+
+**Developed by:** Masuma Khatun
 
 ### Track B: Multi-Domain Training
 
-The model is trained using data from DS1, DS2, and DS3. Domain-balanced sample weighting is applied to reduce the influence of differences in dataset sizes.
+Track B uses data from DS1, DS2, and DS3 for model training. Domain-balanced sample weighting is applied to reduce the influence of differences in dataset sizes.
 
 The final configuration uses:
 
-- Model: Linear SVM
-- Feature representation: Word-level TF-IDF and character-level TF-IDF
-- Additional numerical feature: Digit count
-- Regularization parameter: C = 1.0
-- Training strategy: Domain-balanced multi-domain training
+- **Model:** Linear SVM
+- **Feature representation:** Word-level TF-IDF and character-level TF-IDF
+- **Additional numerical feature:** Digit count
+- **Regularization parameter:** C = 1.0
+- **Training strategy:** Domain-balanced multi-domain training
 
-## Final Model Performance
+**Developed by:** Md Imran Ansari
+
+## Final Track B Model Performance
 
 The final model was evaluated on a combined test set containing 4,613 messages.
 
@@ -107,12 +114,13 @@ The final model was evaluated on a combined test set containing 4,613 messages.
 | DS2 | 60 | 95.00% | 95.52% |
 | DS3 | 3,527 | 96.65% | 94.86% |
 
-### Improvement in Cross-Dataset Performance
+### Comparison: Track A vs. Track B
 
 The multi-domain approach substantially improved Spam F1-score compared with the original DS1-only model.
 
-| Dataset | Original Spam F1 | Final Spam F1 |
+| Dataset | Track A Spam F1 | Track B Spam F1 |
 |---|---:|---:|
+| DS1 | 97.56% | 96.80% |
 | DS2 | 4.73% | 95.52% |
 | DS3 | 46.80% | 94.86% |
 
@@ -130,19 +138,17 @@ sms-spam-detection-ml/
 ├── .gitignore
 │
 ├── notebooks/
-│   └── SMS_Spam_Detection.ipynb
+│   └── ML_SMS_Spam_Detection.ipynb
 │
 ├── documentation/
-│   ├── Project_Documentation_Volume_I.pdf
-│   └── Original_Colab_Outputs_Volume_II.pdf
+│   ├── ML SMS Spam Detection Project.pdf
+│   └── SMS Spam Detection Project Presentation.pptx
 │
-├── images/
-│   ├── workflow.png
-│   ├── confusion_matrix.png
-│   └── model_comparison.png
-│
-└── data/
-    └── README.md
+└── images/
+   ├── workflow.png
+   ├── confusion_matrix.png
+   └── model_comparison.png
+
 ```
 
 ## How to Explore the Project
@@ -179,7 +185,37 @@ Potential directions for further development include:
 
 Detailed project documentation and original experimental outputs are available in the `documentation/` directory.
 
-## Author
+## Team Members and Contributions
+
+This project was developed collaboratively as an academic group project.
+
+### 1. Md Imran Ansari
+**Contribution: Track B — Multi-Domain Training**
+
+- Developed the Track B multi-domain training approach.
+- Implemented domain-balanced training using DS1, DS2, and DS3.
+- Worked on feature engineering, model development, and experimentation.
+- Conducted model evaluation and performance analysis.
+- Analysed improvements in cross-dataset classification performance.
+
+### 2. Masuma Khatun
+**Contribution: Track A — DS1-Only Training**
+
+- Developed the Track A single-domain training approach using DS1.
+- Worked on the initial machine learning approach and its evaluation.
+
+### 3. Amina Khatun
+**Contribution: Track A — DS1-Only Training**
+
+- Developed the Track A single-domain training approach using DS1.
+- Worked on the initial machine learning approach and its evaluation.
+
+### 4. Md Nurjamal Ali Mondal
+
+- Contributed to project presentation preparation.
+- Contributed to written project documentation.
+
+## Author and Repository Maintainer
 
 **Md Imran Ansari**
 
