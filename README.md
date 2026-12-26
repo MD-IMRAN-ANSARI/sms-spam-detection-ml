@@ -93,4 +93,98 @@ The final model was evaluated on a combined test set containing 4,613 messages.
 |---|---:|
 | Accuracy | 97.20% |
 | Spam Precision | 95.83% |
-| Spam Recall | 94.
+| Spam Recall | 94.31% |
+| Spam F1-score | 95.06% |
+| Macro F1-score | 96.56% |
+| ROC-AUC | 99.17% |
+| Average Precision | 98.60% |
+
+### Dataset-wise Performance
+
+| Dataset | Test Records | Accuracy | Spam F1-score |
+|---|---:|---:|---:|
+| DS1 | 1,026 | 99.22% | 96.80% |
+| DS2 | 60 | 95.00% | 95.52% |
+| DS3 | 3,527 | 96.65% | 94.86% |
+
+### Improvement in Cross-Dataset Performance
+
+The multi-domain approach substantially improved Spam F1-score compared with the original DS1-only model.
+
+| Dataset | Original Spam F1 | Final Spam F1 |
+|---|---:|---:|
+| DS2 | 4.73% | 95.52% |
+| DS3 | 46.80% | 94.86% |
+
+These results demonstrate the importance of training data diversity when developing text classification models.
+
+**Evaluation note:** Track B includes examples from all three datasets during training. Its test results therefore measure performance on held-out records from represented domains, not generalization to completely unseen domains. DS2 has only 60 test records, so its result should be interpreted cautiously.
+
+## Repository Structure
+
+```text
+sms-spam-detection-ml/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── notebooks/
+│   └── SMS_Spam_Detection.ipynb
+│
+├── documentation/
+│   ├── Project_Documentation_Volume_I.pdf
+│   └── Original_Colab_Outputs_Volume_II.pdf
+│
+├── images/
+│   ├── workflow.png
+│   ├── confusion_matrix.png
+│   └── model_comparison.png
+│
+└── data/
+    └── README.md
+```
+
+## How to Explore the Project
+
+The primary implementation is provided as a Jupyter Notebook developed in Google Colab.
+
+1. Open the notebook from the `notebooks/` directory.
+2. Open it using Google Colab or Jupyter Notebook.
+3. Upload the required datasets when prompted by the notebook.
+4. Execute the notebook cells in sequence to explore the analysis, experiments, and evaluation results.
+
+The notebook uses Google Colab's file-upload functionality in several sections, so it is designed around that environment.
+
+## Limitations
+
+- The study uses three distinct datasets and does not cover the full diversity of real-world SMS messages.
+- DS2 contains relatively few records, limiting the reliability of its evaluation.
+- The final multi-domain evaluation does not establish performance on completely unseen domains.
+- TF-IDF captures statistical text patterns but does not explicitly understand semantic context.
+- Performance on languages not represented in the training data has not been established.
+
+## Future Work
+
+Potential directions for further development include:
+
+- Expanding the dataset with additional languages, including Hindi and Bengali.
+- Investigating multilingual transformer models such as mBERT.
+- Exploring additional SMS-specific features.
+- Investigating domain adaptation and transfer learning.
+- Evaluating the model on larger, independent datasets.
+- Developing a web or mobile application for real-time SMS classification.
+
+## Project Documentation
+
+Detailed project documentation and original experimental outputs are available in the `documentation/` directory.
+
+## Author
+
+**Md Imran Ansari**
+
+BCA Student | Machine Learning | Python | Software Development
+
+---
+
+*This project was developed for academic and learning purposes as an exploration of machine learning techniques for SMS spam classification.*
