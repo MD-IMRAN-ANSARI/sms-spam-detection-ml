@@ -138,16 +138,44 @@ sms-spam-detection-ml/
 ├── .gitignore
 │
 ├── notebooks/
-│   └── ML_SMS_Spam_Detection.ipynb
+│   └── SMS_Spam_Detection.ipynb
 │
 ├── documentation/
-│   ├── ML SMS Spam Detection Project.pdf
+│   ├──  ML SMS Spam Detection Project.pdf
 │   └── SMS Spam Detection Project Presentation.pptx
 │
-└── images/
-   ├── workflow.png
-   ├── confusion_matrix.png
-   └── model_comparison.png
+├── images/
+│   │
+│   ├── workflow.png
+│   │
+│   └── eda/
+│       │
+│       ├── distributions/
+│       │   ├── target_variable_distribution.png
+│       │   ├── message_length_distribution.png
+│       │   ├── word_count_distribution.png
+│       │   ├── digit_count_distribution.png
+│       │   ├── uppercase_count_distribution.png
+│       │   └── special_char_count_distribution.png
+│       │
+│       ├── boxplots/
+│       │   ├── mgs_length_boxplot.png
+│       │   ├── word_count_boxplot.png
+│       │   ├── digit_count_boxplot.png
+│       │   ├── uppercase_count_boxplot.png
+│       │   └── special_char_count_boxplot.png
+│       │
+│       ├── class_comparison/
+│       │   ├── msg_length_vs_v1.png
+│       │   ├── word_count_vs_v1.png
+│       │   ├── digit_count_vs_v1.png
+│       │   ├── uppercase_count_vs_v1.png
+│       │   └── special_char_count_vs_v1.png
+│       │
+│       └── correlation_matrix.png
+│
+└── data/
+    └── README.md
 
 ```
 
